@@ -38,6 +38,22 @@ author:
   }
   .article-languages { margin-top: -15px; margin-bottom: 25px; }
   .post-list .post-link { font-size: inherit; }
+  .book-resources {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .book-resource {
+    padding: 20px;
+    border: 1px solid #c7d9ec;
+    border-top: 4px solid #2568b7;
+    border-radius: 8px;
+    background: #f1f6fc;
+    color: #172b42;
+  }
+  .book-resource h2 { margin-top: 0; }
+  .book-resource .book-buttons { margin-bottom: 0; }
 </style>
 
 <div class="home-content">
@@ -113,24 +129,40 @@ author:
     </div>
   </div>
 </div>
+<h2>Últimos artigos</h2>
+
+{% include article-list.html limit=7 translations=true %}
+
+<p><a href="{{ '/posts/' | relative_url }}">Ver todos os artigos em português</a></p>
+
 <section aria-labelledby="onde-o-livro-e-usado">
   <h2 id="onde-o-livro-e-usado">Onde o livro é usado</h2>
   <ul>
     <li>Universidade Federal de Santa Maria (UFSM)<br>
       Paradigmas de Programação</li>
   </ul>
-  <p><a href="{% link orientacao-a-objetos-com-java-nos-curriculos-de-computacao.md %}">O livro nos currículos de Computação</a></p>
-  <p><a href="https://github.com/piveta/ooComJava/tree/main">Exemplos de código no GitHub</a></p>
   <div class="book-buttons">
     <a href="https://docs.google.com/forms/d/e/1FAIpQLSddfUKy4XpQts8uEd7j053ekh077kW0o3lELcuqMdc3vNIFbw/viewform" class="book-button secondary">Uso o livro nas minhas aulas</a>
   </div>
 </section>
 
-<h2>Últimos artigos</h2>
+<div class="book-resources">
+  <section class="book-resource" aria-labelledby="curriculos-de-computacao">
+    <h2 id="curriculos-de-computacao">O livro nos currículos de Computação</h2>
+    <p>Veja como os capítulos se encaixam em diferentes cursos de Computação.</p>
+    <div class="book-buttons">
+      <a class="book-button secondary" href="{% link orientacao-a-objetos-com-java-nos-curriculos-de-computacao.md %}">Consultar o guia curricular</a>
+    </div>
+  </section>
+  <section class="book-resource" aria-labelledby="exemplos-no-github">
+    <h2 id="exemplos-no-github">Exemplos de código no GitHub</h2>
+    <p>Acesse os arquivos Java dos sete capítulos da primeira edição.</p>
+    <div class="book-buttons">
+      <a class="book-button secondary" href="https://github.com/piveta/ooComJava/tree/main">Ver os exemplos no GitHub</a>
+    </div>
+  </section>
+</div>
 
-{% include article-list.html limit=7 translations=true %}
-
-<p><a href="{{ '/posts/' | relative_url }}">Ver todos os artigos em português</a></p>
 <h2>Sobre o Autor</h2>
 <p><strong>Eduardo Kessler Piveta</strong> é professor titular do Departamento de Linguagens e Sistemas de Computação da Universidade Federal de Santa Maria (UFSM) e Doutor em Ciência da Computação pela UFRGS.</p>
 <p>Seus temas de interesse incluem projeto e evolução de software, paradigmas de programação e projeto e implementação de linguagens de programação. Possui 25 anos de experiência no ensino superior em Computação.</p>

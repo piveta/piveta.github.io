@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "La clause throws en Java"
-date: 2026-11-18
+date: 2026-11-30
 lang: fr
 translation_id: clausula-throws-java
 permalink: /fr/throws-clause-in-java/

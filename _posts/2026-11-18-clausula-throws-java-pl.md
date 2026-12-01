@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Klauzula throws w Javie"
-date: 2026-11-18
+date: 2026-11-30
 lang: pl
 translation_id: clausula-throws-java
 permalink: /pl/throws-clause-in-java/

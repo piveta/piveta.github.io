@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Java 中的 throws 子句"
-date: 2026-11-18
+date: 2026-11-30
 lang: zh
 translation_id: clausula-throws-java
 permalink: /zh/throws-clause-in-java/

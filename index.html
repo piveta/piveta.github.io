@@ -21,8 +21,33 @@ author:
     border-radius: 12px;
     background: #f1f6fc;
     color: #172b42;
-    scroll-margin-top: 16px;
   }
+  .home-tabs:not([hidden]) { display: flex; }
+  .home-tabs {
+    gap: 8px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #c7d9ec;
+  }
+  .home-tab {
+    padding: 9px 20px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: #173f73;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .home-tab:hover { background: #e4eef9; }
+  .home-tab[aria-selected="true"] { border-bottom-color: #173f73; }
+  .home-tab:focus-visible,
+  .book-panel [role="tabpanel"]:focus-visible {
+    outline: 2px solid #173f73;
+    outline-offset: 2px;
+  }
+  #livro, #posts { scroll-margin-top: 16px; }
+  #posts > p:last-child { margin-bottom: 0; }
+  #livro:not([hidden]) + #posts { margin-top: 24px; }
   .book {
     display: flex;
     align-items: flex-start;
@@ -76,112 +101,160 @@ author:
   <p>Este site reúne informações sobre a linguagem de programação Java. Grande parte do conteúdo é baseada no livro <em>Orientação a Objetos com Java</em>, de Eduardo Kessler Piveta, e o restante vem de outros textos do autor.</p>
 </div>
 
-<section class="book-panel" id="livro" aria-labelledby="book-title">
-  <div class="book">
-    <div class="book-cover-container">
-      <picture>
-        <source type="image/webp"
-                srcset="{{ '/assets/capa-oo-320.webp' | relative_url }} 320w,
-                        {{ '/assets/capa-oo-560.webp' | relative_url }} 560w,
-                        {{ '/assets/capa-oo-900.webp' | relative_url }} 900w"
-                sizes="(max-width: 680px) 180px, 240px">
-        <img width="1000" height="1500" class="book-cover"
-             src="{{ '/capaOO.jpg' | relative_url }}"
-             fetchpriority="high" alt="Capa do livro Orientação a Objetos com Java">
-      </picture>
-    </div>
-    <div class="book-description">
-      <h1 class="book-title" id="book-title">Orientação a Objetos com Java</h1>
-      <p>por <strong>Eduardo Kessler Piveta (prof. Titular - UFSM)</strong></p>
-      <p>Um livro sobre programação orientada a objetos em Java, explorando os principais conceitos da linguagem de forma detalhada e progressiva. Este é provavelmente o livro de Java nacional mais novo e atualizado em 2026. </p>
-      <p style="color: #b43e00;"><strong>Cobre Java 25 — a LTS mais atual da linguagem!</strong></p>
-      <h3 class="book-toc-title">Sumário</h3>
-      <ol>
-        <li><a href="{{ '/temas/' | relative_url }}#capitulo-1">Introdução</a></li>
-        <li><a href="{{ '/temas/' | relative_url }}#capitulo-2">Orientação a objetos</a></li>
-        <li><a href="{{ '/temas/' | relative_url }}#capitulo-3">Usando classes: acesso a dados</a></li>
-        <li><a href="{{ '/temas/' | relative_url }}#capitulo-4">Interfaces (e a API de coleções)</a></li>
-        <li><a href="{{ '/temas/' | relative_url }}#capitulo-5">Tipos genéricos</a></li>
-        <li><a href="{{ '/temas/' | relative_url }}#capitulo-6">Estendendo classes: acesso a dados</a></li>
-        <li><a href="{{ '/temas/' | relative_url }}#capitulo-7">Tratamento de exceções</a></li>
-      </ol>
-      {% include book_buttons.html %}
-      <details class="book-markets">
-        <summary>Disponibilidade internacional na Amazon</summary>
-        <ul class="amazon-marketplaces">
-          <li>
-            <strong>Kindle:</strong>
-            <a href="https://kdp.amazon.com/amazon-dp-action/us/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="US, Kindle na Amazon">US</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/uk/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="UK, Kindle na Amazon">UK</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/de/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="DE, Kindle na Amazon">DE</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/fr/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="FR, Kindle na Amazon">FR</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/es/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="ES, Kindle na Amazon">ES</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/it/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="IT, Kindle na Amazon">IT</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/nl/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="NL, Kindle na Amazon">NL</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/jp/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="JP, Kindle na Amazon">JP</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/ca/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="CA, Kindle na Amazon">CA</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/mx/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="MX, Kindle na Amazon">MX</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/au/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="AU, Kindle na Amazon">AU</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/in/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="IN, Kindle na Amazon">IN</a>
-          </li>
-
-          <li>
-            <strong>Impresso Colorido:</strong>
-            <a href="https://kdp.amazon.com/amazon-dp-action/us/dualbookshelf.marketplacelink/6501778212" aria-label="US, Livro impresso colorido na Amazon">US</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/uk/dualbookshelf.marketplacelink/6501778212" aria-label="UK, Livro impresso colorido na Amazon">UK</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/de/dualbookshelf.marketplacelink/6501778212" aria-label="DE, Livro impresso colorido na Amazon">DE</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/fr/dualbookshelf.marketplacelink/6501778212" aria-label="FR, Livro impresso colorido na Amazon">FR</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/es/dualbookshelf.marketplacelink/6501778212" aria-label="ES, Livro impresso colorido na Amazon">ES</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/it/dualbookshelf.marketplacelink/6501778212" aria-label="IT, Livro impresso colorido na Amazon">IT</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/nl/dualbookshelf.marketplacelink/6501778212" aria-label="NL, Livro impresso colorido na Amazon">NL</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/pl/dualbookshelf.marketplacelink/6501778212" aria-label="PL, Livro impresso colorido na Amazon">PL</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/se/dualbookshelf.marketplacelink/6501778212" aria-label="SE, Livro impresso colorido na Amazon">SE</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/be/dualbookshelf.marketplacelink/6501778212" aria-label="BE, Livro impresso colorido na Amazon">BE</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/ie/dualbookshelf.marketplacelink/6501778212" aria-label="IE, Livro impresso colorido na Amazon">IE</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/jp/dualbookshelf.marketplacelink/6501778212" aria-label="JP, Livro impresso colorido na Amazon">JP</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/ca/dualbookshelf.marketplacelink/6501778212" aria-label="CA, Livro impresso colorido na Amazon">CA</a> |
-            <a href="https://kdp.amazon.com/amazon-dp-action/au/dualbookshelf.marketplacelink/6501778212" aria-label="AU, Livro impresso colorido na Amazon">AU</a>
-          </li>
-        </ul>
-      </details>
-    <p>Publicado em 31 de outubro de 2025, cobre Java 25 LTS e está disponível para compra na Amazon em mais de 14 mercados internacionais, nas versões Kindle e impressa.</p>
-    </div>
+<div class="book-panel">
+  <div class="home-tabs" role="tablist" aria-label="Conteúdo da página inicial" hidden>
+    <button class="home-tab" type="button" id="aba-livro" role="tab" aria-controls="livro" aria-selected="true">Livro</button>
+    <button class="home-tab" type="button" id="aba-posts" role="tab" aria-controls="posts" aria-selected="false" tabindex="-1">Posts</button>
   </div>
+  <section id="livro" aria-labelledby="book-title">
+    <div class="book">
+      <div class="book-cover-container">
+        <picture>
+          <source type="image/webp"
+                  srcset="{{ '/assets/capa-oo-320.webp' | relative_url }} 320w,
+                          {{ '/assets/capa-oo-560.webp' | relative_url }} 560w,
+                          {{ '/assets/capa-oo-900.webp' | relative_url }} 900w"
+                  sizes="(max-width: 680px) 180px, 240px">
+          <img width="1000" height="1500" class="book-cover"
+               src="{{ '/capaOO.jpg' | relative_url }}"
+               fetchpriority="high" alt="Capa do livro Orientação a Objetos com Java">
+        </picture>
+      </div>
+      <div class="book-description">
+        <h1 class="book-title" id="book-title">Orientação a Objetos com Java</h1>
+        <p>por <strong>Eduardo Kessler Piveta (prof. Titular - UFSM)</strong></p>
+        <p>Um livro sobre programação orientada a objetos em Java, explorando os principais conceitos da linguagem de forma detalhada e progressiva. Este é provavelmente o livro de Java nacional mais novo e atualizado em 2026. </p>
+        <p style="color: #b43e00;"><strong>Cobre Java 25 — a LTS mais atual da linguagem!</strong></p>
+        <h3 class="book-toc-title">Sumário</h3>
+        <ol>
+          <li><a href="{{ '/temas/' | relative_url }}#capitulo-1">Introdução</a></li>
+          <li><a href="{{ '/temas/' | relative_url }}#capitulo-2">Orientação a objetos</a></li>
+          <li><a href="{{ '/temas/' | relative_url }}#capitulo-3">Usando classes: acesso a dados</a></li>
+          <li><a href="{{ '/temas/' | relative_url }}#capitulo-4">Interfaces (e a API de coleções)</a></li>
+          <li><a href="{{ '/temas/' | relative_url }}#capitulo-5">Tipos genéricos</a></li>
+          <li><a href="{{ '/temas/' | relative_url }}#capitulo-6">Estendendo classes: acesso a dados</a></li>
+          <li><a href="{{ '/temas/' | relative_url }}#capitulo-7">Tratamento de exceções</a></li>
+        </ol>
+        {% include book_buttons.html %}
+        <details class="book-markets">
+          <summary>Disponibilidade internacional na Amazon</summary>
+          <ul class="amazon-marketplaces">
+            <li>
+              <strong>Kindle:</strong>
+              <a href="https://kdp.amazon.com/amazon-dp-action/us/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="US, Kindle na Amazon">US</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/uk/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="UK, Kindle na Amazon">UK</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/de/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="DE, Kindle na Amazon">DE</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/fr/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="FR, Kindle na Amazon">FR</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/es/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="ES, Kindle na Amazon">ES</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/it/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="IT, Kindle na Amazon">IT</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/nl/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="NL, Kindle na Amazon">NL</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/jp/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="JP, Kindle na Amazon">JP</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/ca/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="CA, Kindle na Amazon">CA</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/mx/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="MX, Kindle na Amazon">MX</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/au/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="AU, Kindle na Amazon">AU</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/in/dualbookshelf.marketplacelink/B0FWZ6HYVP" aria-label="IN, Kindle na Amazon">IN</a>
+            </li>
 
-  <section class="book-materials" aria-labelledby="materiais-do-livro">
-    <h3 id="materiais-do-livro">Materiais do livro</h3>
-    <div class="book-resource-grid">
-      <section class="book-resource" aria-labelledby="curriculos-de-computacao">
-        <h4 id="curriculos-de-computacao">O livro nos currículos de Computação</h4>
-        <p>Veja como os capítulos se encaixam em diferentes cursos de Computação.</p>
-        <div class="book-buttons">
-          <a class="book-button secondary" href="{% link orientacao-a-objetos-com-java-nos-curriculos-de-computacao.md %}">Consultar o guia curricular</a>
-        </div>
-      </section>
-      <section class="book-resource" aria-labelledby="exemplos-no-github">
-        <h4 id="exemplos-no-github">Exemplos de código no GitHub</h4>
-        <p>Acesse os arquivos Java dos sete capítulos da primeira edição.</p>
-        <div class="book-buttons">
-          <a class="book-button secondary" href="https://github.com/piveta/ooComJava/tree/main">Ver os exemplos no GitHub</a>
-        </div>
-      </section>
-      <section class="book-resource" aria-labelledby="recursos-para-professores">
-        <h4 id="recursos-para-professores">Recursos para professores</h4>
-        <div class="book-buttons">
-          <a class="book-button secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSddfUKy4XpQts8uEd7j053ekh077kW0o3lELcuqMdc3vNIFbw/viewform">Uso o livro nas minhas aulas</a>
-          <a class="book-button secondary" href="mailto:piveta@inf.ufsm.br?subject=Solicita%C3%A7%C3%A3o%20de%20slides%20%E2%80%94%20Orienta%C3%A7%C3%A3o%20a%20Objetos%20com%20Java&amp;body=Ol%C3%A1%2C%20Eduardo!%0D%0A%0D%0AGostaria%20de%20solicitar%20os%20slides%20do%20livro%20Orienta%C3%A7%C3%A3o%20a%20Objetos%20com%20Java.%0D%0A%0D%0ANome%3A%0D%0AInstitui%C3%A7%C3%A3o%3A%0D%0ADisciplina%3A%0D%0A">Solicitar slides por e-mail</a>
-        </div>
-      </section>
+            <li>
+              <strong>Impresso Colorido:</strong>
+              <a href="https://kdp.amazon.com/amazon-dp-action/us/dualbookshelf.marketplacelink/6501778212" aria-label="US, Livro impresso colorido na Amazon">US</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/uk/dualbookshelf.marketplacelink/6501778212" aria-label="UK, Livro impresso colorido na Amazon">UK</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/de/dualbookshelf.marketplacelink/6501778212" aria-label="DE, Livro impresso colorido na Amazon">DE</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/fr/dualbookshelf.marketplacelink/6501778212" aria-label="FR, Livro impresso colorido na Amazon">FR</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/es/dualbookshelf.marketplacelink/6501778212" aria-label="ES, Livro impresso colorido na Amazon">ES</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/it/dualbookshelf.marketplacelink/6501778212" aria-label="IT, Livro impresso colorido na Amazon">IT</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/nl/dualbookshelf.marketplacelink/6501778212" aria-label="NL, Livro impresso colorido na Amazon">NL</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/pl/dualbookshelf.marketplacelink/6501778212" aria-label="PL, Livro impresso colorido na Amazon">PL</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/se/dualbookshelf.marketplacelink/6501778212" aria-label="SE, Livro impresso colorido na Amazon">SE</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/be/dualbookshelf.marketplacelink/6501778212" aria-label="BE, Livro impresso colorido na Amazon">BE</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/ie/dualbookshelf.marketplacelink/6501778212" aria-label="IE, Livro impresso colorido na Amazon">IE</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/jp/dualbookshelf.marketplacelink/6501778212" aria-label="JP, Livro impresso colorido na Amazon">JP</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/ca/dualbookshelf.marketplacelink/6501778212" aria-label="CA, Livro impresso colorido na Amazon">CA</a> |
+              <a href="https://kdp.amazon.com/amazon-dp-action/au/dualbookshelf.marketplacelink/6501778212" aria-label="AU, Livro impresso colorido na Amazon">AU</a>
+            </li>
+          </ul>
+        </details>
+      <p>Publicado em 31 de outubro de 2025, cobre Java 25 LTS e está disponível para compra na Amazon em mais de 14 mercados internacionais, nas versões Kindle e impressa.</p>
+      </div>
     </div>
-    <p class="book-use"><strong>Onde o livro é usado</strong> · Paradigmas de Programação, Universidade Federal de Santa Maria (UFSM)</p>
+
+    <section class="book-materials" aria-labelledby="materiais-do-livro">
+      <h3 id="materiais-do-livro">Materiais do livro</h3>
+      <div class="book-resource-grid">
+        <section class="book-resource" aria-labelledby="curriculos-de-computacao">
+          <h4 id="curriculos-de-computacao">O livro nos currículos de Computação</h4>
+          <p>Veja como os capítulos se encaixam em diferentes cursos de Computação.</p>
+          <div class="book-buttons">
+            <a class="book-button secondary" href="{% link orientacao-a-objetos-com-java-nos-curriculos-de-computacao.md %}">Consultar o guia curricular</a>
+          </div>
+        </section>
+        <section class="book-resource" aria-labelledby="exemplos-no-github">
+          <h4 id="exemplos-no-github">Exemplos de código no GitHub</h4>
+          <p>Acesse os arquivos Java dos sete capítulos da primeira edição.</p>
+          <div class="book-buttons">
+            <a class="book-button secondary" href="https://github.com/piveta/ooComJava/tree/main">Ver os exemplos no GitHub</a>
+          </div>
+        </section>
+        <section class="book-resource" aria-labelledby="recursos-para-professores">
+          <h4 id="recursos-para-professores">Recursos para professores</h4>
+          <div class="book-buttons">
+            <a class="book-button secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSddfUKy4XpQts8uEd7j053ekh077kW0o3lELcuqMdc3vNIFbw/viewform">Uso o livro nas minhas aulas</a>
+            <a class="book-button secondary" href="mailto:piveta@inf.ufsm.br?subject=Solicita%C3%A7%C3%A3o%20de%20slides%20%E2%80%94%20Orienta%C3%A7%C3%A3o%20a%20Objetos%20com%20Java&amp;body=Ol%C3%A1%2C%20Eduardo!%0D%0A%0D%0AGostaria%20de%20solicitar%20os%20slides%20do%20livro%20Orienta%C3%A7%C3%A3o%20a%20Objetos%20com%20Java.%0D%0A%0D%0ANome%3A%0D%0AInstitui%C3%A7%C3%A3o%3A%0D%0ADisciplina%3A%0D%0A">Solicitar slides por e-mail</a>
+          </div>
+        </section>
+      </div>
+      <p class="book-use"><strong>Onde o livro é usado</strong> · Paradigmas de Programação, Universidade Federal de Santa Maria (UFSM)</p>
+    </section>
   </section>
-</section>
 
-<h2>Últimos artigos</h2>
+  <section id="posts" aria-labelledby="ultimos-artigos">
+    <h2 id="ultimos-artigos">Últimos artigos</h2>
+    {% include article-list.html limit=7 translations=true %}
+    <p><a href="{{ '/posts/' | relative_url }}">Ver todos os artigos em português</a></p>
+  </section>
+</div>
 
-{% include article-list.html limit=7 translations=true %}
+<script>
+  (() => {
+    const tabList = document.querySelector('.home-tabs');
+    const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
 
-<p><a href="{{ '/posts/' | relative_url }}">Ver todos os artigos em português</a></p>
+    function selectTab(index) {
+      tabs.forEach((tab, tabIndex) => {
+        const selected = tabIndex === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[tabIndex].hidden = !selected;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      const panel = panels[index];
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.tabIndex = 0;
+      tab.addEventListener('click', () => selectTab(index));
+      tab.addEventListener('keydown', event => {
+        const nextIndex = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1 }[event.key];
+        if (nextIndex === undefined) return;
+        event.preventDefault();
+        selectTab(nextIndex);
+        tabs[nextIndex].focus();
+      });
+    });
+
+    function selectLinkedTab() {
+      const index = panels.findIndex(panel => '#' + panel.id === location.hash);
+      if (index !== -1) selectTab(index);
+    }
+
+    selectTab(0);
+    selectLinkedTab();
+    window.addEventListener('hashchange', selectLinkedTab);
+    tabList.hidden = false;
+  })();
+</script>
 
 <h2>Sobre o Autor</h2>
 <p><strong>Eduardo Kessler Piveta</strong> é professor titular do Departamento de Linguagens e Sistemas de Computação da Universidade Federal de Santa Maria (UFSM) e Doutor em Ciência da Computação pela UFRGS.</p>

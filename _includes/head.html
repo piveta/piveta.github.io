@@ -16,7 +16,7 @@
   {% if page.robots %}<meta name="robots" content="{{ page.robots | escape }}">{% endif %}
   {% include structured-data.html %}
 
-  {% if page.url == "/" %}
+  {% if page.url == "/" or page.layout == "localized-home" %}
     <style>{{ '@import "site-styles";' | scssify }}</style>
   {% else %}
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">

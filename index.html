@@ -12,54 +12,6 @@ author:
 
 <style>
   .wrapper { max-width: 1000px; }
-  .site-intro { margin-bottom: 28px; }
-  .site-intro p { max-width: 68ch; font-size: 1.125rem; }
-  .book-panel {
-    margin-bottom: 32px;
-    padding: clamp(16px, 4vw, 32px);
-    border: 1px solid #c7d9ec;
-    border-radius: 12px;
-    background: #f1f6fc;
-    color: #172b42;
-  }
-  .home-tabs:not([hidden]) { display: flex; }
-  .home-tabs {
-    gap: 8px;
-    margin-bottom: 24px;
-    border-bottom: 1px solid #c7d9ec;
-  }
-  .home-tab {
-    padding: 9px 20px;
-    border: 0;
-    border-bottom: 3px solid transparent;
-    background: transparent;
-    color: #173f73;
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .home-tab:hover { background: #e4eef9; }
-  .home-tab[aria-selected="true"] { border-bottom-color: #173f73; }
-  .home-tab:focus-visible,
-  .book-panel [role="tabpanel"]:focus-visible {
-    outline: 2px solid #173f73;
-    outline-offset: 2px;
-  }
-  #livro, #posts { scroll-margin-top: 16px; }
-  #posts > p:last-child { margin-bottom: 0; }
-  #livro:not([hidden]) + #posts { margin-top: 24px; }
-  .book {
-    display: flex;
-    align-items: flex-start;
-    gap: clamp(16px, 4vw, 32px);
-  }
-  .book-cover-container { flex: 0 0 auto; }
-  .book-cover {
-    width: 240px; max-width: 100%; height: auto;
-    display: block; border: 1px solid #ddd;
-  }
-  .book-description { flex: 1; min-width: 0; }
-  .book-description .book-title { font-size: 1.6rem; line-height: 1.2; }
   .book-markets { margin-bottom: 16px; }
   .book-markets summary { cursor: pointer; font-weight: 600; }
   .amazon-marketplaces { margin-top: 8px; }
@@ -71,11 +23,6 @@ author:
   .amazon-marketplaces a:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;
-  }
-  .book-description .book-toc-title { font-size: 1.17em; }
-  @media (max-width: 680px) {
-    .book { flex-direction: column; }
-    .book-cover { width: 180px; }
   }
   .article-languages { margin-top: -15px; margin-bottom: 25px; }
   .post-list .post-link { font-size: inherit; }
@@ -101,25 +48,12 @@ author:
   <p>Este site reúne informações sobre a linguagem de programação Java. Grande parte do conteúdo é baseada no livro <em>Orientação a Objetos com Java</em>, de Eduardo Kessler Piveta, e o restante vem de outros textos do autor.</p>
 </div>
 
+{% assign home_locale = site.data.languages[page.lang] %}
 <div class="book-panel">
-  <div class="home-tabs" role="tablist" aria-label="Conteúdo da página inicial" hidden>
-    <button class="home-tab" type="button" id="aba-livro" role="tab" aria-controls="livro" aria-selected="true">Livro</button>
-    <button class="home-tab" type="button" id="aba-posts" role="tab" aria-controls="posts" aria-selected="false" tabindex="-1">Posts</button>
-  </div>
+  {% include home-tabs.html locale=home_locale %}
   <section id="livro" aria-labelledby="book-title">
     <div class="book">
-      <div class="book-cover-container">
-        <picture>
-          <source type="image/webp"
-                  srcset="{{ '/assets/capa-oo-320.webp' | relative_url }} 320w,
-                          {{ '/assets/capa-oo-560.webp' | relative_url }} 560w,
-                          {{ '/assets/capa-oo-900.webp' | relative_url }} 900w"
-                  sizes="(max-width: 680px) 180px, 240px">
-          <img width="1000" height="1500" class="book-cover"
-               src="{{ '/capaOO.jpg' | relative_url }}"
-               fetchpriority="high" alt="Capa do livro Orientação a Objetos com Java">
-        </picture>
-      </div>
+      {% include home-book-cover.html alt=home_locale.cover %}
       <div class="book-description">
         <h1 class="book-title" id="book-title">Orientação a Objetos com Java</h1>
         <p>por <strong>Eduardo Kessler Piveta (prof. Titular - UFSM)</strong></p>
@@ -214,47 +148,7 @@ author:
   </section>
 </div>
 
-<script>
-  (() => {
-    const tabList = document.querySelector('.home-tabs');
-    const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
-    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-
-    function selectTab(index) {
-      tabs.forEach((tab, tabIndex) => {
-        const selected = tabIndex === index;
-        tab.setAttribute('aria-selected', String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        panels[tabIndex].hidden = !selected;
-      });
-    }
-
-    tabs.forEach((tab, index) => {
-      const panel = panels[index];
-      panel.setAttribute('role', 'tabpanel');
-      panel.setAttribute('aria-labelledby', tab.id);
-      panel.tabIndex = 0;
-      tab.addEventListener('click', () => selectTab(index));
-      tab.addEventListener('keydown', event => {
-        const nextIndex = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1 }[event.key];
-        if (nextIndex === undefined) return;
-        event.preventDefault();
-        selectTab(nextIndex);
-        tabs[nextIndex].focus();
-      });
-    });
-
-    function selectLinkedTab() {
-      const index = panels.findIndex(panel => '#' + panel.id === location.hash);
-      if (index !== -1) selectTab(index);
-    }
-
-    selectTab(0);
-    selectLinkedTab();
-    window.addEventListener('hashchange', selectLinkedTab);
-    tabList.hidden = false;
-  })();
-</script>
+{% include home-tabs-script.html %}
 
 <h2>Sobre o Autor</h2>
 <p><strong>Eduardo Kessler Piveta</strong> é professor titular do Departamento de Linguagens e Sistemas de Computação da Universidade Federal de Santa Maria (UFSM) e Doutor em Ciência da Computação pela UFRGS.</p>

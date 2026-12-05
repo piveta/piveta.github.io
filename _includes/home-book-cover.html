@@ -1,0 +1,12 @@
+<div class="book-cover-container">
+  <picture>
+    <source type="image/webp"
+            srcset="{{ '/assets/capa-oo-320.webp' | relative_url }} 320w,
+                    {{ '/assets/capa-oo-560.webp' | relative_url }} 560w,
+                    {{ '/assets/capa-oo-900.webp' | relative_url }} 900w"
+            sizes="(max-width: 680px) 180px, 240px">
+    <img width="1000" height="1500" class="book-cover"
+         src="{{ '/capaOO.jpg' | relative_url }}"
+         fetchpriority="high" alt="{{ include.alt | escape }}">
+  </picture>
+</div>

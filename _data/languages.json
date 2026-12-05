@@ -1,5 +1,8 @@
 {
   "pt-BR": {
+    "home_tabs_label": "Conteúdo da página inicial",
+    "home_tab_book": "Livro",
+    "home_tab_posts": "Posts",
     "name": "Português",
     "home": "/",
     "posts": "/posts/",
@@ -34,6 +37,10 @@
     "feed": "Assinar feed RSS"
   },
   "en": {
+    "home_tabs_label": "Home page content",
+    "home_tab_book": "Book",
+    "home_tab_posts": "Posts",
+    "site_intro": "This site brings together information about the Java programming language. Much of the content is based on the book Orientação a Objetos com Java by Eduardo Kessler Piveta, and the rest comes from other texts by the same author.",
     "name": "English",
     "home": "/en/",
     "posts": "/en/posts/",
@@ -68,6 +75,10 @@
     "feed": "Subscribe to RSS feed"
   },
   "es": {
+    "home_tabs_label": "Contenido de la página de inicio",
+    "home_tab_book": "Libro",
+    "home_tab_posts": "Artículos",
+    "site_intro": "Este sitio reúne información sobre el lenguaje de programación Java. Gran parte del contenido se basa en el libro Orientação a Objetos com Java, de Eduardo Kessler Piveta, y el resto procede de otros textos del autor.",
     "name": "Español",
     "home": "/es/",
     "posts": "/es/posts/",
@@ -102,6 +113,10 @@
     ]
   },
   "de": {
+    "home_tabs_label": "Inhalte der Startseite",
+    "home_tab_book": "Buch",
+    "home_tab_posts": "Beiträge",
+    "site_intro": "Diese Website bietet Informationen zur Programmiersprache Java. Ein großer Teil der Inhalte basiert auf dem Buch Orientação a Objetos com Java von Eduardo Kessler Piveta. Die übrigen Inhalte stammen aus weiteren Texten des Autors.",
     "name": "Deutsch",
     "home": "/de/",
     "posts": "/de/posts/",
@@ -136,6 +151,10 @@
     ]
   },
   "fr": {
+    "home_tabs_label": "Contenu de la page d’accueil",
+    "home_tab_book": "Livre",
+    "home_tab_posts": "Articles",
+    "site_intro": "Ce site rassemble des informations sur le langage de programmation Java. Une grande partie du contenu s’appuie sur le livre Orientação a Objetos com Java d’Eduardo Kessler Piveta. Le reste provient d’autres textes de l’auteur.",
     "name": "Français",
     "home": "/fr/",
     "posts": "/fr/posts/",
@@ -170,6 +189,10 @@
     ]
   },
   "it": {
+    "home_tabs_label": "Contenuti della pagina iniziale",
+    "home_tab_book": "Libro",
+    "home_tab_posts": "Articoli",
+    "site_intro": "Questo sito raccoglie informazioni sul linguaggio di programmazione Java. Gran parte dei contenuti si basa sul libro Orientação a Objetos com Java di Eduardo Kessler Piveta. I contenuti rimanenti provengono da altri testi dell’autore.",
     "name": "Italiano",
     "home": "/it/",
     "posts": "/it/posts/",
@@ -204,6 +227,10 @@
     ]
   },
   "ja": {
+    "home_tabs_label": "ホームページのコンテンツ",
+    "home_tab_book": "書籍",
+    "home_tab_posts": "記事",
+    "site_intro": "このサイトでは、プログラミング言語Javaに関する情報を紹介しています。内容の多くはEduardo Kessler Pivetaの著書『Orientação a Objetos com Java』に基づき、残りは同じ著者のほかの文章をもとにしています。",
     "name": "日本語",
     "home": "/ja/",
     "posts": "/ja/posts/",
@@ -238,6 +265,10 @@
     ]
   },
   "ko": {
+    "home_tabs_label": "홈페이지 콘텐츠",
+    "home_tab_book": "도서",
+    "home_tab_posts": "글",
+    "site_intro": "이 사이트는 프로그래밍 언어 Java에 관한 정보를 모았습니다. 콘텐츠의 상당 부분은 Eduardo Kessler Piveta의 책 《Orientação a Objetos com Java》를 바탕으로 하며, 나머지는 저자의 다른 글을 바탕으로 합니다.",
     "name": "한국어",
     "home": "/ko/",
     "posts": "/ko/posts/",
@@ -272,6 +303,10 @@
     ]
   },
   "zh": {
+    "home_tabs_label": "首页内容",
+    "home_tab_book": "图书",
+    "home_tab_posts": "文章",
+    "site_intro": "本站汇集了有关 Java 编程语言的资料。大部分内容基于 Eduardo Kessler Piveta 的著作《Orientação a Objetos com Java》，其余内容来自这位作者的其他文章。",
     "name": "中文",
     "home": "/zh/",
     "posts": "/zh/posts/",
@@ -306,6 +341,10 @@
     ]
   },
   "pl": {
+    "home_tabs_label": "Treść strony głównej",
+    "home_tab_book": "Książka",
+    "home_tab_posts": "Artykuły",
+    "site_intro": "Witryna zawiera informacje o języku programowania Java. Znaczna część treści opiera się na książce Orientação a Objetos com Java, której autorem jest Eduardo Kessler Piveta. Pozostałe materiały pochodzą z innych tekstów tego autora.",
     "name": "Polski",
     "home": "/pl/",
     "posts": "/pl/posts/",
@@ -340,6 +379,10 @@
     ]
   },
   "sv": {
+    "home_tabs_label": "Startsidan",
+    "home_tab_book": "Bok",
+    "home_tab_posts": "Artiklar",
+    "site_intro": "Den här webbplatsen samlar information om programmeringsspråket Java. En stor del av innehållet bygger på boken Orientação a Objetos com Java av Eduardo Kessler Piveta. Resten kommer från andra texter av samma författare.",
     "name": "Svenska",
     "home": "/sv/",
     "posts": "/sv/posts/",
@@ -374,6 +417,10 @@
     ]
   },
   "id": {
+    "home_tabs_label": "Konten beranda",
+    "home_tab_book": "Buku",
+    "home_tab_posts": "Artikel",
+    "site_intro": "Situs ini menghimpun informasi tentang bahasa pemrograman Java. Sebagian besar kontennya didasarkan pada buku Orientação a Objetos com Java karya Eduardo Kessler Piveta, sedangkan sisanya berasal dari tulisan lain oleh penulis yang sama.",
     "name": "Bahasa Indonesia",
     "home": "/id/",
     "posts": "/id/posts/",

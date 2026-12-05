@@ -1,0 +1,41 @@
+<script>
+  (() => {
+    const tabList = document.querySelector('.home-tabs');
+    const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+
+    function selectTab(index) {
+      tabs.forEach((tab, tabIndex) => {
+        const selected = tabIndex === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[tabIndex].hidden = !selected;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      const panel = panels[index];
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.tabIndex = 0;
+      tab.addEventListener('click', () => selectTab(index));
+      tab.addEventListener('keydown', event => {
+        const nextIndex = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1 }[event.key];
+        if (nextIndex === undefined) return;
+        event.preventDefault();
+        selectTab(nextIndex);
+        tabs[nextIndex].focus();
+      });
+    });
+
+    function selectLinkedTab() {
+      const index = panels.findIndex(panel => '#' + panel.id === location.hash);
+      if (index !== -1) selectTab(index);
+    }
+
+    selectTab(0);
+    selectLinkedTab();
+    window.addEventListener('hashchange', selectLinkedTab);
+    tabList.hidden = false;
+  })();
+</script>

@@ -2,25 +2,40 @@
 layout: default
 ---
 {% assign home_locale = site.data.languages[page.lang] %}
-<div class="localized-book">
-  <img width="1000" height="1500" class="localized-book-cover" src="{{ '/capaOO.jpg' | relative_url }}" alt="{{ home_locale.cover | escape }}">
-  <div>
-    <h1 lang="pt-BR">Orientação a Objetos com Java</h1>
-    <p>{{ home_locale.intro | escape }}</p>
-    <p>{{ home_locale.book_language | escape }}</p>
-    <h2>{{ home_locale.contents | escape }}</h2>
-    <ol>
-      {% assign localized_topics = site.data.seo_locales[page.lang].topics %}
-      {% for chapter in home_locale.chapters %}
-        <li><a href="{{ localized_topics | relative_url }}#capitulo-{{ forloop.index }}">{{ chapter | escape }}</a></li>
-      {% endfor %}
-    </ol>
-    {% include book_buttons.html locale=home_locale %}
-  </div>
+<div class="site-intro">
+  <p>{{ home_locale.site_intro | escape | replace: 'Orientação a Objetos com Java', '<em lang="pt-BR">Orientação a Objetos com Java</em>' }}</p>
 </div>
-<h2>{{ home_locale.latest | escape }}</h2>
-{% include article-list.html limit=7 %}
-<p><a href="{{ home_locale.posts | relative_url }}">{{ home_locale.catalog | escape }}</a></p>
+
+<div class="book-panel">
+  {% include home-tabs.html locale=home_locale %}
+  <section id="livro" aria-labelledby="book-title">
+    <div class="book">
+      {% include home-book-cover.html alt=home_locale.cover %}
+      <div class="book-description">
+        <h1 class="book-title" id="book-title" lang="pt-BR">Orientação a Objetos com Java</h1>
+        <p>{{ home_locale.intro | escape }}</p>
+        <p>{{ home_locale.book_language | escape }}</p>
+        <h2 class="book-toc-title">{{ home_locale.contents | escape }}</h2>
+        <ol>
+          {% assign localized_topics = site.data.seo_locales[page.lang].topics %}
+          {% for chapter in home_locale.chapters %}
+            <li><a href="{{ localized_topics | relative_url }}#capitulo-{{ forloop.index }}">{{ chapter | escape }}</a></li>
+          {% endfor %}
+        </ol>
+        {% include book_buttons.html locale=home_locale %}
+      </div>
+    </div>
+  </section>
+
+  <section id="posts" aria-labelledby="latest-articles">
+    <h2 id="latest-articles">{{ home_locale.latest | escape }}</h2>
+    {% include article-list.html limit=7 %}
+    <p><a href="{{ home_locale.posts | relative_url }}">{{ home_locale.catalog | escape }}</a></p>
+  </section>
+</div>
+
+{% include home-tabs-script.html %}
+
 <h2>{{ home_locale.author_title | escape }}</h2>
 <p>{{ home_locale.bio | escape }}</p>
 <p><a href="{{ site.data.author.homepage | escape }}">{{ home_locale.institution | escape }}</a>{% if page.lang == "en" %} · <a href="{{ '/en/author/' | relative_url }}">Academic profile</a>{% endif %}</p>
